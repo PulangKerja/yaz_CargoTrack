@@ -9,7 +9,7 @@ const NAV_GROUPS = [
   {
     title: 'Operasional',
     items: [
-      { to: '/', label: 'Dasbor', icon: 'dashboard', end: true },
+      { to: '/', label: 'Dasboard', icon: 'dashboard', end: true },
       { to: '/purchase-orders', label: 'Purchase Order', icon: 'receipt_long' },
       { to: '/shipments', label: 'Shipment & Pelacakan', icon: 'local_shipping' },
       { to: '/exceptions', label: 'Exception Queue', icon: 'report_problem', badgeKey: 'exceptions' },
@@ -266,7 +266,7 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
       <nav
         ref={isDesktop ? navRef : null}
         aria-label="Navigasi Utama"
-        className="relative flex flex-col gap-3"
+        className="relative flex flex-col gap-2"
       >
         {/* Pixel-Perfect Gliding Active Pill (Desktop) */}
         {isDesktop && pillStyle.visible && (
@@ -278,18 +278,18 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
               transform: `translateY(${pillStyle.top}px)`,
             }}
           >
-            <span className="w-1 h-5 rounded-r-full bg-primary" />
+            <span className="w-1 h-4 rounded-r-full bg-primary" />
           </div>
         )}
 
         {visibleGroups.map((group) => (
           <div key={group.title} className="flex flex-col gap-0.5">
             {!collapsed ? (
-              <span className="px-3 pb-1 pt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant/70 select-none">
+              <span className="px-3 pb-0.5 pt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant/70 select-none">
                 {group.title}
               </span>
             ) : (
-              <div className="mx-auto my-1 w-6 h-px bg-outline-variant/40" />
+              <div className="mx-auto my-0.5 w-6 h-px bg-outline-variant/40" />
             )}
             {group.items.map((item) => {
               const badgeVal = item.badgeKey === 'exceptions' ? openExceptionsCount : 0;
@@ -301,9 +301,9 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
                   title={collapsed ? item.label : undefined}
                   onClick={onItemClick}
                   className={({ isActive }) =>
-                    `group relative z-10 h-[40px] flex items-center ${
+                    `group relative z-10 h-[35px] flex items-center ${
                       collapsed ? 'justify-center px-0' : 'justify-between px-3'
-                    } rounded-xl font-label-lg text-label-lg transition-colors duration-200 active:scale-[0.98] ${
+                    } rounded-xl font-label-lg text-[13.5px] transition-colors duration-200 active:scale-[0.98] ${
                       isActive
                         ? isDesktop
                           ? 'text-primary font-semibold'
@@ -314,9 +314,9 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
                 >
                   {({ isActive }) => (
                     <>
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className={`material-symbols-outlined text-[20px] transition-transform duration-200 shrink-0 ${
+                          className={`material-symbols-outlined text-[19px] transition-transform duration-200 shrink-0 ${
                             isActive ? 'icon-filled scale-105' : 'group-hover:scale-110'
                           }`}
                         >
@@ -329,12 +329,12 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
                         )}
                       </div>
                       {badgeVal > 0 && !collapsed && (
-                        <span className="ml-2 px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold tabular-nums">
+                        <span className="ml-2 px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold tabular-nums leading-none">
                           {badgeVal}
                         </span>
                       )}
                       {badgeVal > 0 && collapsed && (
-                        <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest" />
+                        <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest" />
                       )}
                     </>
                   )}
@@ -357,28 +357,28 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
           className="route-progress-bar fixed top-0 left-0 right-0 h-[3px] z-50 bg-gradient-to-r from-primary via-primary-container to-secondary-container pointer-events-none"
         />
       )}
-      {/* Desktop Sidebar (Collapsible) */}
+      {/* Desktop Sidebar (Collapsible, Zero Scrollbar) */}
       <aside
-        className={`hidden lg:flex flex-col justify-between gap-4 h-screen sticky top-0 p-3.5 bg-surface-container-lowest shadow-sm shrink-0 z-30 overflow-y-auto transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          sidebarCollapsed ? 'w-[78px]' : 'w-64'
+        className={`hidden lg:flex flex-col justify-between gap-2 h-screen sticky top-0 p-3 bg-surface-container-lowest shadow-sm shrink-0 z-30 overflow-y-auto no-scrollbar transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          sidebarCollapsed ? 'w-[76px]' : 'w-64'
         }`}
       >
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-3">
           {/* Brand Header + Collapse Toggle */}
-          <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between px-1.5'} pt-1`}>
+          <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between px-1.5'} pt-0.5`}>
             <div
               onClick={() => navigate('/')}
-              className="flex items-center gap-3 cursor-pointer min-w-0"
+              className="flex items-center gap-2.5 cursor-pointer min-w-0"
             >
-              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0">
-                <span className="material-symbols-outlined icon-filled">local_shipping</span>
+              <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0">
+                <span className="material-symbols-outlined icon-filled text-[20px]">local_shipping</span>
               </div>
               {!sidebarCollapsed && (
                 <div className="flex flex-col min-w-0">
-                  <span className="text-title-md font-title-md text-on-surface font-bold tracking-tight truncate">
+                  <span className="text-[15px] font-title-md text-on-surface font-bold tracking-tight truncate">
                     YAZ CargoTrack
                   </span>
-                  <span className="text-label-sm font-label-sm text-on-surface-variant truncate">
+                  <span className="text-[11px] font-label-sm text-on-surface-variant truncate">
                     Import &amp; Export Ops
                   </span>
                 </div>
@@ -410,11 +410,11 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
           {renderNavLinks(undefined, true)}
         </div>
 
-        {/* Bottom Port Capacity Status Widget */}
+        {/* Compact Horizontal Port Capacity Widget */}
         {!sidebarCollapsed ? (
-          <div className="bg-surface-container-low rounded-xl p-3.5 flex flex-col items-center text-center gap-2">
-            <div className="relative w-14 h-14 flex items-center justify-center">
-              <svg className="w-14 h-14 -rotate-90" viewBox="0 0 64 64">
+          <div className="bg-surface-container-low rounded-xl p-2.5 flex items-center gap-3">
+            <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
+              <svg className="w-11 h-11 -rotate-90" viewBox="0 0 64 64">
                 <circle
                   className="text-surface-container-highest"
                   cx="32"
@@ -422,7 +422,7 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
                   fill="none"
                   r="26"
                   stroke="currentColor"
-                  strokeWidth="6"
+                  strokeWidth="6.5"
                 />
                 <circle
                   className="text-primary"
@@ -434,23 +434,20 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
                   strokeDasharray="163.36"
                   strokeDashoffset="22.87"
                   strokeLinecap="round"
-                  strokeWidth="6"
+                  strokeWidth="6.5"
                 />
               </svg>
-              <span className="absolute text-label-md font-bold text-on-surface tabular-nums">
+              <span className="absolute text-[11px] font-bold text-on-surface tabular-nums">
                 86%
               </span>
             </div>
-            <div>
-              <p className="text-label-md text-on-surface font-semibold">Kapasitas Pelabuhan</p>
-              <p className="text-body-sm text-on-surface-variant">Tanjung Priok • Normal</p>
-            </div>
-            <div className="w-full pt-2 mt-0.5 border-t border-outline-variant/30 flex items-center justify-between text-label-sm">
-              <span className="text-on-surface-variant">CEISA 4.0</span>
-              <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
+            <div className="min-w-0 flex-1">
+              <p className="text-[12px] text-on-surface font-semibold truncate">Kapasitas Pelabuhan</p>
+              <p className="text-[11px] text-on-surface-variant truncate">Tanjung Priok • Normal</p>
+              <div className="mt-1 flex items-center gap-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">
                 <span className="status-dot status-dot-sm dot-emerald" />
-                Aktif
-              </span>
+                <span>CEISA 4.0 Aktif</span>
+              </div>
             </div>
           </div>
         ) : (
@@ -459,7 +456,7 @@ export default function AppShell({ children, onGlobalShipmentCreated }) {
             className="mx-auto w-11 h-11 rounded-xl bg-surface-container-low flex items-center justify-center relative"
           >
             <span className="text-label-sm font-bold text-primary tabular-nums">86%</span>
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-tertiary ring-2 ring-surface-container-lowest" />
+            <span className="status-dot status-dot-sm dot-emerald absolute -top-0.5 -right-0.5 ring-2 ring-surface-container-lowest" />
           </div>
         )}
       </aside>

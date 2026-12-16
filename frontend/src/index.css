@@ -311,3 +311,11 @@ html.dark .floating-shadow {
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--c-outline));
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
