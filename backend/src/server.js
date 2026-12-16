@@ -112,10 +112,14 @@ export function createApp() {
   return app;
 }
 
+const app = createApp();
+
 const PORT = Number(process.env.PORT || 4000);
-if (process.argv[1] && process.argv[1].endsWith('server.js')) {
-  const app = createApp();
+const isDirectRun = process.argv[1] && process.argv[1].endsWith('server.js');
+if (isDirectRun && !process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`YAZ CargoTrack Modular Monolith API listening on http://localhost:${PORT}`);
   });
 }
+
+export default app;
