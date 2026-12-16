@@ -282,8 +282,21 @@ identityRouter.patch('/users/:id', authenticate, authorize('ADMIN'), (req, res, 
 
     const nextRole = req.body?.role ?? target.role;
     const nextActive = req.body?.is_active !== undefined ? (req.body.is_active ? 1 : 0) : target.is_active;
-    const nextDept = req.body?.department ?? target.department;
-    const nextName = req.body?.full_name ?? target.full_name;
+    const nextDept = req.body?.department?.trim() || target.department;
+    const nextName = req.body?.full_name?.trim() || target.full_name;
+    const nextEmail = req.body?.email ? req.body.email.trim().toLowerCase() : target.email;
+    const newPassword = req.body?.new_password ? String(req.body.new_password) : '';
+
+    if (nextEmail !== target.email) {
+      const dup = db
+        .prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?')
+        .get(nextEmail, target.id);
+      if (dup) throw new AppError(409, 'DUPLICATE_EMAIL', `Email ${nextEmail} sudah digunakan oleh pengguna lain.`);
+    }
+
+    if (newPassword && newPassword.length < 8) {
+      throw new AppError(400, 'VALIDATION_ERROR', 'Kata sandi baru minimal 8 karakter.');
+    }
 
     // Last-Admin protection (PRD Desain Antarmuka -> Admin -> Peran dan Izin)
     if (target.role === 'ADMIN' && (nextRole !== 'ADMIN' || nextActive === 0)) {
@@ -299,19 +312,24 @@ identityRouter.patch('/users/:id', authenticate, authorize('ADMIN'), (req, res, 
       }
     }
 
+    const nextHash = newPassword ? bcrypt.hashSync(newPassword, 10) : target.password_hash;
+    const shouldRevoke =
+      (nextRole !== target.role || nextActive !== target.is_active || Boolean(newPassword)) &&
+      target.id !== req.user.id;
+
     db.prepare(
-      'UPDATE users SET full_name = ?, role = ?, department = ?, is_active = ?, token_version = token_version + 1 WHERE id = ?'
-    ).run(nextName, nextRole, nextDept, nextActive, target.id);
+      'UPDATE users SET full_name = ?, email = ?, role = ?, department = ?, is_active = ?, password_hash = ?, token_version = token_version + ? WHERE id = ?'
+    ).run(nextName, nextEmail, nextRole, nextDept, nextActive, nextHash, shouldRevoke ? 1 : 0, target.id);
 
     recordAudit(db, {
       orgId: req.user.organization_id,
       user: req.user,
-      action: 'USER_UPDATED',
+      action: newPassword ? 'USER_UPDATED_AND_PASSWORD_RESET' : 'USER_UPDATED',
       entityType: 'USER',
       entityId: target.id,
-      before: { role: target.role, is_active: target.is_active },
-      after: { role: nextRole, is_active: nextActive },
-      reason: req.body?.reason || 'Pembaruan hak akses oleh Administrator',
+      before: { full_name: target.full_name, email: target.email, role: target.role, department: target.department, is_active: target.is_active },
+      after: { full_name: nextName, email: nextEmail, role: nextRole, department: nextDept, is_active: nextActive },
+      reason: req.body?.reason || 'Pembaruan data pengguna oleh Administrator',
       requestId: req.requestId,
     });
 

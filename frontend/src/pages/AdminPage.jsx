@@ -18,9 +18,10 @@ export default function AdminPage() {
 
   const [auditFilter, setAuditFilter] = useState({ entity_type: 'Semua', search: '' });
 
-  // Create User Modal
+  // Create & Edit User Modal
   const [userModal, setUserModal] = useState(false);
   const [uForm, setUForm] = useState({ full_name: '', email: '', role: 'LOGISTICS', department: 'Operasional', password: 'password123' });
+  const [editUser, setEditUser] = useState(null);
 
   // Create Master Data Modals
   const [partnerModal, setPartnerModal] = useState(false);
@@ -106,6 +107,28 @@ export default function AdminPage() {
     try {
       const res = await apiFetch(`/auth/users/${u.id}/revoke-sessions`, { method: 'POST' });
       showToast(res.message);
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  };
+
+  const handleSaveEditUser = async (e) => {
+    e.preventDefault();
+    if (!editUser) return;
+    try {
+      await apiFetch(`/auth/users/${editUser.id}`, {
+        method: 'PATCH',
+        body: {
+          full_name: editUser.full_name,
+          email: editUser.email,
+          department: editUser.department,
+          role: editUser.role,
+          ...(editUser.new_password?.trim() ? { new_password: editUser.new_password.trim() } : {}),
+        },
+      });
+      setEditUser(null);
+      showToast(`Data pengguna ${editUser.full_name} berhasil diperbarui!`);
+      loadData();
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -279,9 +302,26 @@ export default function AdminPage() {
                         {u.last_login_at ? formatDateTimeID(u.last_login_at) : 'Belum pernah login'}
                       </div>
                     </td>
-                    <td className="py-3.5 px-5 text-right space-x-2">
+                    <td className="py-3.5 px-5 text-right">
                       {user?.role === 'ADMIN' && (
-                        <>
+                        <div className="inline-flex flex-wrap justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setEditUser({
+                                id: u.id,
+                                full_name: u.full_name,
+                                email: u.email,
+                                department: u.department,
+                                role: u.role,
+                                new_password: '',
+                              })
+                            }
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm hover:opacity-90"
+                          >
+                            <span className="material-symbols-outlined text-[14px]">edit</span>
+                            <span>Edit</span>
+                          </button>
                           <button
                             type="button"
                             onClick={() => handleRevokeSessions(u)}
@@ -300,7 +340,7 @@ export default function AdminPage() {
                           >
                             {u.is_active ? 'Nonaktifkan' : 'Aktifkan'}
                           </button>
-                        </>
+                        </div>
                       )}
                     </td>
                   </tr>
@@ -471,6 +511,84 @@ export default function AdminPage() {
       )}
 
       {/* Modals */}
+      {editUser && (
+        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4">
+          <div className="modal-panel bg-surface-container-lowest rounded-xl floating-shadow w-full max-w-md p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-headline-sm text-on-surface">Edit Pengguna</h3>
+              <button type="button" onClick={() => setEditUser(null)} className="p-1 rounded-lg hover:bg-surface-container-low">
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <form onSubmit={handleSaveEditUser} className="space-y-3">
+              <div>
+                <label className="block text-label-md text-on-surface-variant mb-1">Nama Lengkap</label>
+                <input
+                  required
+                  value={editUser.full_name}
+                  onChange={(e) => setEditUser({ ...editUser, full_name: e.target.value })}
+                  className="w-full rounded-lg bg-surface-container-low border-none text-body-md"
+                />
+              </div>
+              <div>
+                <label className="block text-label-md text-on-surface-variant mb-1">Email Korporat</label>
+                <input
+                  required
+                  type="email"
+                  value={editUser.email}
+                  onChange={(e) => setEditUser({ ...editUser, email: e.target.value })}
+                  className="w-full rounded-lg bg-surface-container-low border-none text-body-md"
+                />
+              </div>
+              <div>
+                <label className="block text-label-md text-on-surface-variant mb-1">Departemen</label>
+                <input
+                  required
+                  value={editUser.department}
+                  onChange={(e) => setEditUser({ ...editUser, department: e.target.value })}
+                  className="w-full rounded-lg bg-surface-container-low border-none text-body-md"
+                />
+              </div>
+              <div>
+                <label className="block text-label-md text-on-surface-variant mb-1">Peran RBAC</label>
+                <select
+                  value={editUser.role}
+                  onChange={(e) => setEditUser({ ...editUser, role: e.target.value })}
+                  className="w-full rounded-lg bg-surface-container-low border-none text-body-md"
+                >
+                  {ROLES.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-label-md text-on-surface-variant mb-1">
+                  Reset Kata Sandi (Opsional — kosongkan jika tidak diubah)
+                </label>
+                <input
+                  type="password"
+                  minLength={8}
+                  placeholder="Minimal 8 karakter..."
+                  value={editUser.new_password}
+                  onChange={(e) => setEditUser({ ...editUser, new_password: e.target.value })}
+                  className="w-full rounded-lg bg-surface-container-low border-none text-body-md"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setEditUser(null)} className="px-4 py-2 rounded-full text-on-surface-variant">
+                  Batal
+                </button>
+                <button type="submit" className="px-5 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container">
+                  Simpan Perubahan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {userModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4">
           <div className="bg-surface-container-lowest rounded-xl floating-shadow w-full max-w-md p-6">
