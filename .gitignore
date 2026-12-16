@@ -1,0 +1,13 @@
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+frontend/dist/
+backend/data/
+backend/storage/
+.env
+.env.local
+.env.*.local
+.vercel/
+*.log
+.DS_Store
+Thumbs.db

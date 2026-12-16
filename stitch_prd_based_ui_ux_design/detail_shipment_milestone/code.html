@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CargoTrack — Detail Shipment &amp; Milestone (SHP-2025-0842)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#7e2b1b",
+            "on-primary-container": "#fffbff",
+            "primary": "#404fc2",
+            "secondary-fixed": "#ffdad3",
+            "background": "#f9f9ff",
+            "on-surface-variant": "#454653",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#000b62",
+            "primary-fixed-dim": "#bcc2ff",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#95d4ac",
+            "tertiary-container": "#44805d",
+            "surface-container": "#e9edff",
+            "on-surface": "#151c28",
+            "tertiary-fixed": "#b1f1c7",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#002111",
+            "on-background": "#151c28",
+            "outline-variant": "#c6c5d5",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#742415",
+            "surface-dim": "#d4daec",
+            "surface-tint": "#4352c5",
+            "surface-container-high": "#e2e8fa",
+            "surface-variant": "#dde2f4",
+            "on-tertiary": "#ffffff",
+            "secondary": "#9d4230",
+            "secondary-container": "#fd8b75",
+            "on-secondary-fixed": "#3f0400",
+            "primary-fixed": "#dfe0ff",
+            "tertiary": "#2a6746",
+            "secondary-fixed-dim": "#ffb4a5",
+            "inverse-primary": "#bcc2ff",
+            "on-tertiary-container": "#f6fff5",
+            "primary-container": "#5a69dd",
+            "outline": "#767685",
+            "surface-container-low": "#f1f3ff",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#0f5132",
+            "surface": "#f9f9ff",
+            "inverse-on-surface": "#edf0ff",
+            "surface-container-highest": "#dde2f4",
+            "on-error-container": "#93000a",
+            "inverse-surface": "#2a303e",
+            "surface-bright": "#f9f9ff",
+            "on-primary-fixed-variant": "#2838ac"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-ambient {
+      box-shadow: 0 4px 20px -2px rgba(27, 33, 46, 0.04);
+    }
+    .popover-ambient {
+      box-shadow: 0 10px 25px -5px rgba(27, 33, 46, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="min-h-screen flex">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col justify-between w-64 h-screen sticky top-0 p-4 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none shrink-0 z-30">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">CargoTrack</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Import &amp; Export Ops</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dasbor</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Purchase Order</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg bg-primary-fixed/60 text-primary dark:text-inverse-primary font-semibold active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span>Shipment &amp; Pelacakan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+<span>Customs Clearance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span>Dokumen</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+<span>Penerimaan Gudang</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Biaya &amp; Invoice</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Laporan</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Status Widget -->
+<div class="p-3.5 rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SLA Kepatuhan Impor</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">94.2%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full w-[94%]"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">12 kontainer aktif dipantau</p>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-6 h-16 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<!-- Mobile Menu Button -->
+<button class="lg:hidden p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low" id="mobileMenuBtn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search Bar (on_left) -->
+<div class="relative w-full max-w-md hidden sm:block">
+<span class="material-symbols-outlined text-outline text-[20px] absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-low border-none font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/30 transition-all" placeholder="Cari nomor resi, kontainer, atau pelabuhan..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low relative transition-all">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-secondary-container absolute top-2 right-2"></span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all hidden sm:inline-flex">
+<span class="material-symbols-outlined text-[22px]">help</span>
+</button>
+<button class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Shipment Baru</span>
+</button>
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container-high" data-alt="Foto profil manajer logistik profesional di kantor modern yang terang dengan latar belakang netral abu-abu muda, mengenakan kemeja rapi bernuansa korporat biru dongker dan senyum percaya diri, pencahayaan lembut dan gaya minimalis modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbk8yhjr4BjNPp30cneg9PQTOdbaBa0PUsWiG3QbWkbLpi3HIgagE_QOfkcSUuAln7rb46_oAXhVcXU1UrBU4oHkOEEZz9iRJPXa9n4SpyoWsdgFnY8XVOm0H0jyjKmeXuL_SgIsf4_GNOOkvPoFikQVIxh4qEvK0eycVvgSxMQo763cEIXlbdjWI77lfRbuBi3fUniJgynpcsAa9OLakrFbVh_ZkJlSDJ9Zt-kPs"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- 1) Breadcrumb & Header Detail Shipment -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<nav class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant mb-1.5">
+<a class="hover:text-primary transition-colors" href="#">Shipment &amp; Pelacakan</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-semibold">SHP-2025-0842</span>
+</nav>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-on-surface">SHP-2025-0842</h1>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">directions_boat</span>
+                Impor - Moda Laut
+              </span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                Customs In Progress
+              </span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface font-label-lg text-label-lg card-ambient hover:bg-surface-container-low active:scale-95 transition-all duration-200" onclick="openModal('modalEta')">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">schedule</span>
+<span>Ubah ETA</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all duration-200" onclick="openModal('modalMilestone')">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<span>Perbarui Milestone</span>
+</button>
+</div>
+</section>
+<!-- 2) Kartu Ringkasan Informasi Utama (Bento Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Left 8 cols: Core Shipment Metadata -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-6 card-ambient">
+<div class="flex items-center justify-between mb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ringkasan Informasi Shipment</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Terakhir diperbarui: 18 Mar 2025, 14:20 WIB</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-5 gap-x-6">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Nomor PO Terkait</div>
+<a class="font-title-md text-title-md text-primary hover:underline flex items-center gap-1" href="#">
+                  PO-2025-0319
+                  <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Pemasok (Supplier)</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Shenzhen TechParts Ltd.</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Freight Forwarder</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Maersk Logistics Indonesia</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Customs Broker (PPJK)</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">PT Bea Cukai Nusantara</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Vessel / Voyage</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">MV Maersk Sentosa / V.402E</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">Nomor Kontainer &amp; Seal</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">MSKU-849201-4 <span class="text-on-surface-variant">•</span> SL-992014</div>
+</div>
+</div>
+<!-- Route Bar -->
+<div class="mt-6 pt-5 border-t border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">anchor</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">PELABUHAN ASAL</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Port of Yantian (CNYTN)</div>
+</div>
+</div>
+<div class="hidden sm:flex items-center flex-1 px-4">
+<div class="h-0.5 flex-1 bg-primary-fixed relative">
+<span class="material-symbols-outlined text-primary text-[18px] absolute left-1/2 -translate-x-1/2 -top-2.5 bg-surface-container-lowest px-1">arrow_forward</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-tertiary-fixed/50 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">PELABUHAN TUJUAN</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Tanjung Priok (IDTPP)</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right 4 cols: Dark Accent Card for ETA Comparison -->
+<div class="md:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-lg text-label-lg text-inverse-on-surface/80">Perbandingan ETA</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+                  +3 Hari Terlambat
+                </span>
+</div>
+<div class="space-y-4">
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/5">
+<div class="font-label-md text-label-md text-inverse-on-surface/70 mb-1">ETA Awal (Rencana)</div>
+<div class="font-headline-sm text-headline-sm text-inverse-on-surface/90 line-through decoration-secondary-container">18 Mar 2025</div>
+</div>
+<div class="p-3.5 rounded-xl bg-primary-container/20 border border-inverse-primary/20">
+<div class="font-label-md text-label-md text-inverse-primary mb-1">ETA Terbaru (Aktual/Estimasi)</div>
+<div class="font-headline-md text-headline-md text-on-primary">21 Mar 2025</div>
+<div class="font-body-sm text-body-sm text-inverse-on-surface/75 mt-1">Alasan: Antrean sandar &amp; pemeriksaan jalur merah</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-inverse-on-surface/10 flex items-center justify-between font-body-sm text-body-sm text-inverse-on-surface/75">
+<span>Estimasi Keluar Pelabuhan:</span>
+<span class="font-semibold text-inverse-on-surface">22 Mar 2025</span>
+</div>
+</div>
+</section>
+<!-- 3) Timeline Milestone End-to-End & 4) Riwayat Aktivitas & Jejak Audit -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left 7 cols: Vertical End-to-End Milestone Timeline -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 card-ambient">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Timeline Milestone End-to-End</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Pelacakan 9 tahap utama dari PO hingga penutupan shipment</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-semibold">
+                Tahap 6 dari 9
+              </span>
+</div>
+<div class="relative space-y-0">
+<!-- Milestone 1: PO Dibuat -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="w-0.5 bg-tertiary-fixed-dim flex-1 my-1"></div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">1. PO Dibuat</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Selesai</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">20 Feb 2025</strong></span>
+<span>Aktual: <strong class="text-tertiary font-medium">20 Feb 2025</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone 2: Barang Siap -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="w-0.5 bg-tertiary-fixed-dim flex-1 my-1"></div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">2. Barang Siap</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Selesai</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">28 Feb 2025</strong></span>
+<span>Aktual: <strong class="text-tertiary font-medium">27 Feb 2025</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone 3: Booking Dikonfirmasi -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="w-0.5 bg-tertiary-fixed-dim flex-1 my-1"></div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">3. Booking Dikonfirmasi</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Selesai</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">02 Mar 2025</strong></span>
+<span>Aktual: <strong class="text-tertiary font-medium">02 Mar 2025</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone 4: Berangkat dari Asal -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="w-0.5 bg-tertiary-fixed-dim flex-1 my-1"></div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">4. Berangkat dari Asal</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Selesai</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">05 Mar 2025</strong></span>
+<span>Aktual: <strong class="text-tertiary font-medium">06 Mar 2025</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone 5: Tiba di Tujuan -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="w-0.5 bg-primary-fixed flex-1 my-1"></div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">5. Tiba di Tujuan</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Selesai</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">15 Mar 2025</strong></span>
+<span>Aktual: <strong class="text-secondary font-medium">17 Mar 2025 (+2h)</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone 6: Customs Clearance (Active) -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 z-10 ring-4 ring-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</div>
+<div class="w-0.5 bg-outline-variant/40 flex-1 my-1"></div>
+</div>
+<div class="flex-1 p-3.5 -mt-1 rounded-xl bg-surface-container-low">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-primary">6. Customs Clearance</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">Sedang Berlangsung</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">17 Mar 2025</strong></span>
+<span>Estimasi Selesai: <strong class="text-primary font-medium">20 Mar 2025</strong></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Dokumen PIB telah diajukan. Menunggu hasil pemeriksaan fisik jalur merah.</p>
+</div>
+</div>
+<!-- Milestone 7: Keluar Pelabuhan -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">hourglass_empty</span>
+</div>
+<div class="w-0.5 bg-outline-variant/40 flex-1 my-1"></div>
+</div>
+<div class="flex-1 pt-1 opacity-75">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">7. Keluar Pelabuhan</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Menunggu</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">22 Mar 2025</strong></span>
+<span>Aktual: <strong>-</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone 8: Tiba di Gudang -->
+<div class="flex gap-4 pb-6 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">warehouse</span>
+</div>
+<div class="w-0.5 bg-outline-variant/40 flex-1 my-1"></div>
+</div>
+<div class="flex-1 pt-1 opacity-75">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">8. Tiba di Gudang</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Menunggu</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">23 Mar 2025</strong></span>
+<span>Aktual: <strong>-</strong></span>
+</div>
+</div>
+</div>
+<!-- Milestone 9: Ditutup -->
+<div class="flex gap-4 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+</div>
+</div>
+<div class="flex-1 pt-1 opacity-75">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">9. Ditutup</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Menunggu</span>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>Rencana: <strong class="text-on-surface font-medium">25 Mar 2025</strong></span>
+<span>Aktual: <strong>-</strong></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right 5 cols: Riwayat Aktivitas & Jejak Audit -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-6 card-ambient flex flex-col">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Riwayat Aktivitas &amp; Jejak Audit</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Catatan perubahan data secara kronologis</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">history</span>
+</div>
+<div class="space-y-4 flex-1">
+<!-- Audit Item 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low/60 border border-outline-variant/20">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Rina Kusuma (PPJK)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">18 Mar 2025, 14:20</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface mb-2">
+                  Memperbarui status <strong class="text-primary">Customs Clearance</strong>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm bg-surface-container-lowest p-2 rounded-lg mb-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant line-through">Menunggu Dokumen</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_forward</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-medium">Jalur Merah</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">"Catatan: Terbit SPJM dari Bea Cukai, jadwal periksa fisik besok pagi."</p>
+</div>
+<!-- Audit Item 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low/60 border border-outline-variant/20">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Budi Santoso (Ops)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">17 Mar 2025, 16:45</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface mb-2">
+                  Mengubah <strong class="text-secondary">ETA Terbaru</strong>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm bg-surface-container-lowest p-2 rounded-lg mb-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant line-through">18 Mar 2025</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_forward</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-medium">21 Mar 2025</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">"Catatan: Penyesuaian karena antrean sandar di Tanjung Priok."</p>
+</div>
+<!-- Audit Item 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low/60 border border-outline-variant/20">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Sistem Otomatis (AIS)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">17 Mar 2025, 08:10</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface mb-2">
+                  Menandai milestone <strong>Tiba di Tujuan</strong> selesai
+                </div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm bg-surface-container-lowest p-2 rounded-lg">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">Dalam Perjalanan</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_forward</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-medium">Tiba di IDTPP</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Simple Modal for "Perbarui Milestone" -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs hidden items-center justify-center z-50 p-4" id="modalMilestone">
+<div class="bg-surface-container-lowest rounded-xl max-w-md w-full p-6 popover-ambient">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Perbarui Milestone</h3>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modalMilestone')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Pilih Tahap Milestone</label>
+<select class="w-full rounded-lg border-outline-variant bg-surface-container-low font-body-md text-body-md">
+<option selected="">6. Customs Clearance</option>
+<option>7. Keluar Pelabuhan</option>
+<option>8. Tiba di Gudang</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Tanggal Aktual</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-low font-body-md text-body-md" type="date" value="2025-03-18"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Catatan Audit</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface-container-low font-body-md text-body-md" placeholder="Tambahkan keterangan perubahan..." rows="3"></textarea>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label-lg text-label-lg" onclick="closeModal('modalMilestone')">Batal</button>
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-lg text-label-lg" onclick="closeModal('modalMilestone')">Simpan Perubahan</button>
+</div>
+</div>
+</div>
+<!-- Simple Modal for "Ubah ETA" -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs hidden items-center justify-center z-50 p-4" id="modalEta">
+<div class="bg-surface-container-lowest rounded-xl max-w-md w-full p-6 popover-ambient">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ubah ETA Terbaru</h3>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low" onclick="closeModal('modalEta')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Tanggal ETA Baru</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-low font-body-md text-body-md" type="date" value="2025-03-21"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Alasan Perubahan ETA</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface-container-low font-body-md text-body-md" placeholder="Misal: Penundaan sandar kapal atau pemeriksaan bea cukai..." rows="3"></textarea>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-6">
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface font-label-lg text-label-lg" onclick="closeModal('modalEta')">Batal</button>
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-lg text-label-lg" onclick="closeModal('modalEta')">Simpan ETA</button>
+</div>
+</div>
+</div>
+<script>
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+  </script>
+</body></html>
